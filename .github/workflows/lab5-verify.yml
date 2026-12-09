@@ -1,0 +1,33 @@
+name: Lab 5 Student Manager Verification
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  verify-lab5:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Student Manager application
+        run: |
+          python src/student.py
+          python src/main.py
+
+      - name: Verify Student Manager output
+        run: |
+          OUTPUT=$(python src/main.py)
+          echo "$OUTPUT" | grep -q "SV004"
+          echo "$OUTPUT" | grep -q "Total: 4 students"
+          echo "$OUTPUT" | grep -q "Tìm thấy 2 sinh viên"
